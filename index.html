@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rewrite The Recipe | Prepared by Notion</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A private workshop proposal for Puck, prepared by Notion. Enter the PIN to open it.">
+<meta property="og:title" content="Rewrite The Recipe">
+<meta property="og:description" content="A private workshop proposal for Puck, prepared by Notion.">
+<meta name="theme-color" content="#132b70">
+<link rel="icon" href="g/puck.png">
+<style>
+@font-face{font-family:Baloo;src:url(fonts/baloo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#132b70;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
+#pat{position:fixed;right:0;top:0;height:100%;width:39.6%;overflow:hidden}
+#pat svg{width:100%;height:auto;display:block}
+#pat path{transform-box:fill-box;transform-origin:50% var(--o);animation:un .8s calc(.15s + var(--d)*55ms) cubic-bezier(.3,1.5,.5,1) both}
+@keyframes un{from{transform:scaleY(0)}}
+main{position:relative;min-height:100%;width:60.4%;padding:clamp(28px,6vh,60px) max(5vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.logo{width:104px;height:auto;display:block}.ag{width:62px;height:auto;display:block}
+.who{color:#d9bf74;font-weight:800}
+h1{font:400 clamp(46px,min(7.4vw,13vh),112px)/.95 Baloo,system-ui,sans-serif;margin:8px 0 14px}
+form{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px}
+.in{position:relative;display:grid;grid-template-columns:repeat(4,62px);gap:6px;cursor:text}
+.in svg{width:62px;height:58px;overflow:visible;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.in svg:nth-child(even){transform:rotate(180deg)}
+.in path{fill:rgba(255,255,255,.10);stroke:#5fb0dd;stroke-width:3;stroke-linejoin:round;transition:fill .3s,stroke .2s}
+.in svg.f path{fill:#d9bf74;stroke:#d9bf74}.in:focus-within svg.at path{stroke:#fff;fill:rgba(255,255,255,.24)}
+.in input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text}
+.in.bad{animation:no .4s}.in.bad path{stroke:#ff9d8a}
+.busy .in svg.f path{animation:pu 1s infinite}.busy .in svg:nth-child(2) path{animation-delay:.12s}.busy .in svg:nth-child(3) path{animation-delay:.24s}.busy .in svg:nth-child(4) path{animation-delay:.36s}
+@keyframes pu{50%{fill:#f4e4c1}}@keyframes no{20%{translate:-9px 0}40%{translate:8px 0}60%{translate:-6px 0}80%{translate:4px 0}}
+button{font:800 17px Nunito,sans-serif;border:0;background:#fff;color:#132b70;border-radius:30px;min-height:50px;padding:0 28px;cursor:pointer;transition:background .2s}
+button:hover{background:#f4e4c1}button[disabled]{opacity:.6;cursor:default}button:focus-visible{outline:3px solid #5fb0dd;outline-offset:3px}
+#m{min-height:1.6em;margin-top:14px;font-weight:700}
+.bar{height:5px;width:min(266px,70%);margin-top:6px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;transition:opacity .3s}.bar i{display:block;height:100%;width:0;background:#d9bf74;transition:width .25s}.busy .bar{opacity:1}
+@media(max-width:760px){#pat{position:absolute;width:100%;height:auto}main{width:100%;padding-top:0;justify-content:flex-end}.logo{position:absolute;left:20px;top:22px;width:92px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="pat" aria-hidden="true"></div>
+<main>
+  <img class="logo" src="g/puck.png" width="145" height="113" alt="Puck">
+  <div>
+    <p class="who">Puck · Ramadan 2027 · KSA</p>
+    <h1>Rewrite The Recipe</h1>
+    <p>This page is private. Enter the 4 digit PIN to open it.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <label class="in" id="w" for="pin"><svg viewBox="0 0 62 58" aria-hidden="true"><path d="M31 4L58 53H4Z"/></svg><svg viewBox="0 0 62 58" aria-hidden="true"><path d="M31 4L58 53H4Z"/></svg><svg viewBox="0 0 62 58" aria-hidden="true"><path d="M31 4L58 53H4Z"/></svg><svg viewBox="0 0 62 58" aria-hidden="true"><path d="M31 4L58 53H4Z"/></svg><input id="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4 digit PIN" aria-describedby="m"></label>
+      <button type="submit" id="go">Open</button>
+    </form>
+    <p id="m" role="status"></p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <noscript><p>Please turn on JavaScript to open this page.</p></noscript>
+  </div>
+  <img class="ag" src="g/notion-w.png" width="126" height="105" alt="Notion">
+</main>
+<script>
+/* the cover's triangle pattern */
+(function(){var C=['u1b4488 d9e8b4f u5fb0dd d2f5f9a u2a6bb0 d224488','d5fb0dd u2a6bb0 d224488 udad2ca ddad2ca u2f5f9a','udad2ca d606a93 u2a6bb0 d9e8b4f u2f5f9a d1b4488','d4a5162 u5fb0dd d5fb0dd u1b4488 d3a6aaa u9e8b4f'],S=innerWidth<760,n=S?Math.max(4,Math.round(innerWidth/112)):4,h='',R=S?6:14,M=S?(innerWidth<480&&innerHeight>740?350:236):1500;
+for(var c=0;c<n;c++){var L=C[(c+(c>3?1:0))%4].split(' '),y=innerWidth<760&&c===0?121:c%2?0:6,k0=innerWidth<760&&c===0?2:0;for(var k=k0;k<R;k++){if(S&&y+108>M)break;var t=L[k%6],u=t[0]==='u',x=c*100;h+='<path style="--o:'+(u?100:0)+'%;--d:'+(c*2+k)+'" fill="#'+t.slice(1)+'" d="'+(u?'M'+(x+50)+' '+y+'L'+(x+100)+' '+(y+108)+'H'+x:'M'+x+' '+y+'H'+(x+100)+'L'+(x+50)+' '+(y+108))+'Z"/>';y+=u?(L[(k+1)%6][0]==='u'?121:108):121}}
+document.getElementById('pat').innerHTML='<svg viewBox="0 0 '+n*100+' '+M+'">'+h+'</svg>'})();
+/* The page and its pictures are stored encrypted (AES-GCM). The key comes from the PIN (PBKDF2, SHA-256),
+   so nothing readable is served until the right PIN is entered. Unlocking is remembered for this tab only. */
+(function(){
+  var SALT='sh12GfmwZXo0mPX3/ENFHw==',ITER=600000,KEY='rewrite-recipe-pin';
+  var form=document.getElementById('f'),pin=document.getElementById('pin'),wrap=document.getElementById('w'),msg=document.getElementById('m'),go=document.getElementById('go'),bar=document.getElementById('bar'),cells=[].slice.call(wrap.querySelectorAll('svg')),busy=false;
+  var cs=window.crypto&&window.crypto.subtle;
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer()})}
+  var pageP=get('d/p.bin');pageP.catch(function(){});
+  function paint(){var n=pin.value.length;cells.forEach(function(c,i){c.classList.toggle('f',i<n);c.classList.toggle('at',i===Math.min(n,3))})}
+  function key(p){return cs.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']).then(function(k){return cs.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})}
+  function dec(k,buf){var u=new Uint8Array(buf);return cs.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
+  function state(on,t){busy=on;document.body.classList.toggle('busy',on);go.disabled=on;pin.disabled=on;msg.textContent=t||''}
+  function fail(t,clear){state(false,t);if(clear){pin.value='';paint()}wrap.classList.remove('bad');void wrap.offsetWidth;wrap.classList.add('bad');try{pin.focus()}catch(e){}}
+  function open(p,remembered){
+    if(busy)return;if(!cs){state(false,'This browser cannot open the page. Please use the https link in a current version of Chrome, Safari or Edge.');return}
+    state(true,'Opening');bar.style.width='8%';var k;
+    key(p).then(function(kk){k=kk;return pageP}).then(function(buf){return dec(k,buf).catch(function(){throw new Error('pin')})}).then(function(plain){
+      try{sessionStorage.setItem(KEY,p)}catch(e){}
+      var text=new TextDecoder().decode(plain),cut=text.indexOf('\n'),man=JSON.parse(text.slice(0,cut)),html=text.slice(cut+1);
+      var files=Object.keys(man),done=0,urls={};bar.style.width='15%';
+      return Promise.all(files.map(function(f){return get('d/'+man[f].n).then(function(b){return dec(k,b)}).then(function(img){
+          urls[f]=URL.createObjectURL(new Blob([img],{type:man[f].t}));done++;bar.style.width=(15+85*done/files.length)+'%'})
+      })).then(function(){
+        html=html.replace('"%%URLS%%"',function(){return JSON.stringify(urls)}).replace(/(src=")(img\/[a-z0-9-]+\.(?:webp|png))"/g,function(m,a,f){return a+(urls[f]||f)+'"'});
+        document.open();document.write(html);document.close();
+      });
+    }).catch(function(e){
+      if(e&&e.message==='pin'){try{sessionStorage.removeItem(KEY)}catch(x){}fail(remembered?'':'That PIN is not right. Please try again.',true)}
+      else{pageP=get('d/p.bin');pageP.catch(function(){});fail('The page could not load. Check the connection and try again.',false)}
+    });
+  }
+  function check(){if(pin.value.length<4){msg.textContent='Enter all 4 digits.';return}open(pin.value,false)}
+  pin.addEventListener('input',function(){pin.value=pin.value.replace(/[^0-9]/g,'').slice(0,4);msg.textContent='';wrap.classList.remove('bad');paint();if(pin.value.length===4)check()});
+  form.addEventListener('submit',function(e){e.preventDefault();check()});
+  paint();
+  var saved=null;try{saved=sessionStorage.getItem(KEY)}catch(e){}
+  if(saved&&/^\d{4}$/.test(saved)){pin.value=saved;paint();open(saved,true)}else{try{pin.focus({preventScroll:true})}catch(e){}}
+})();
+</script>
+</body>
+</html>
